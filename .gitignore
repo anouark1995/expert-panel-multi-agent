@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+.env.*
+!.env.example
+data/raw/
+data/index/
+.DS_Store
+.claude/
