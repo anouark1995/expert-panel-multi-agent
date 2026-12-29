@@ -7,11 +7,11 @@ answers combined; ask about sourdough and the panel declines without consulting 
 
 Three domains, from Wikipedia:
 
-| | Expert | Articles | Chunks |
-|---|---|---|---|
-| ⚽ | Football (soccer) — laws, tactics, competitions | 24 | 663 |
-| 🎾 | Padel — rules, court, circuits, players | 14 | 180 |
-| 🦎 | Animal biology — species, anatomy, behaviour | 25 | 792 |
+| | Expert |
+|---|---|
+| ⚽ | Football (soccer) — laws, tactics, competitions |
+| 🎾 | Padel — rules, court, circuits, players |
+| 🦎 | Animal biology — species, anatomy, behaviour |
 
 **Agents only** — there is no fixed workflow path in this project. Everything is a loop that
 decides its own next step. Simpler than Chatbot_101 (an earlier single-agent build) on storage (one Qdrant
@@ -143,14 +143,14 @@ told to refuse without delegating when nothing fits.
 
 ## Results
 
-21 cases, `gpt-5-mini` at `reasoning_effort=low`:
+Run with `gpt-5-mini` at `reasoning_effort=low`:
 
 | Score | Result |
 |---|---|
-| `routing_correct` | **100%** (20/20, one case exempt) |
-| `refusal_correct` | **100%** (21/21) |
-| `citation_domains` | 94% (15/16) |
-| `mentions_key_fact` | 100% (3/3) |
+| `routing_correct` | **100%** (one case exempt) |
+| `refusal_correct` | **100%** |
+| `citation_domains` | 94% |
+| `mentions_key_fact` | 100% |
 | `groundedness` (judge) | 4.81 / 5 |
 | `relevance` (judge) | 4.86 / 5 |
 | Model calls | median **6**, max 11 |
@@ -170,10 +170,10 @@ Multi-agent systems fail in a way single-agent RAG cannot: **retrieval can be pe
 answer still wrong, because the question went to the wrong expert.** So routing gets its own
 score, and the test set is built around it — [`eval/dataset_cases.py`](eval/dataset_cases.py):
 
-- **single** (10) — one expert clearly owns it.
-- **cross** (2) — genuinely spans two domains; consulting both is correct.
-- **out_of_scope** (4) — no expert covers it; refusing without delegating is correct.
-- **trap** (5) — the ones that find bugs. `"How does the tennis scoring system work?"` must route
+- **single** — one expert clearly owns it.
+- **cross** — genuinely spans two domains; consulting both is correct.
+- **out_of_scope** — no expert covers it; refusing without delegating is correct.
+- **trap** — the ones that find bugs. `"How does the tennis scoring system work?"` must route
   to **padel**, because that is whose library holds the article. `"What does diving mean and why
   is it punished?"` must route to **football**, though penguins and whales dive too.
 
@@ -202,7 +202,7 @@ Two cases "failed" the refusal metric on the last clean run. Neither was a bug i
 **"Is a cheetah faster than a professional footballer?"** was labelled *should answer*. The panel
 consulted both experts, reported the cheetah's 93–104 km/h, and declined to complete the
 comparison. That is correct: the football library has **no sprint data at all** — zero hits for
-`km/h`, `sprint`, `top speed` or `fastest player` across all 24 articles. The label was wrong, so
+`km/h`, `sprint`, `top speed` or `fastest player` across all its articles. The label was wrong, so
 the label got fixed.
 
 **"Has a panda ever played in the Champions League?"** is worse: a flat *"the articles don't cover

@@ -8,7 +8,7 @@ Run once before starting the app:
     python -m app.ingest.build_index --limit 3    # 3 articles per domain, dev loop
 
 This is offline work, and that asymmetry is why RAG is affordable: reading and
-embedding 60-odd articles happens once, so answering a question later costs one
+embedding the articles happens once, so answering a question later costs one
 embedding call per search plus the model calls.
 """
 

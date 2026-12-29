@@ -72,7 +72,7 @@ CROSS = [
     {
         # Needs a speed figure from animals and one from football. The animals
         # library has cheetah speeds; the football library has NO sprint data at
-        # all (verified: zero hits for km/h, "sprint", "top speed" across all 24
+        # all (verified: zero hits for km/h, "sprint", "top speed" across all
         # articles). So the correct behaviour is to consult BOTH experts, report
         # the cheetah figure, and say plainly that the footballer side is not
         # covered — which is a decline, not an answer.
